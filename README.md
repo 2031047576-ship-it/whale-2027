@@ -8,9 +8,11 @@
 
 **而现在，演出还没有结束。** 当巨鲸的最后一束灯影缓缓暗下，银白世界会在黑场里融化，第二幕「赛博朋克 2027 新年粒子盛宴」从一枚绿色种子光里苏醒。
 
-[**在线打开**](https://qingsong782-svg.github.io/whale-2027/) · [源文件](./index.html) · [所有版本](https://github.com/qingsong782-svg/whale-2027/releases)
+[**在线打开**](https://2031047576-ship-it.github.io/whale-2027/) · [源文件](./index.html) · [所有版本](https://github.com/2031047576-ship-it/whale-2027/releases)
 
 > 在线地址由 GitHub Pages 提供；如果刚发布需要等待约 1 分钟构建，或直接下载 `index.html` 用浏览器打开。
+>
+> 本项目基于 [qingsong782-svg/whale-2027](https://github.com/qingsong782-svg/whale-2027) 升级而来，原版版权与作者署名完整保留。
 
 ![第二幕 · 赛博朋克 2027 新年粒子盛宴](./preview.jpg)
 
@@ -78,7 +80,7 @@
 
 ```text
 请从这个 GitHub 仓库下载 main 分支根目录的 index.html。
-https://github.com/qingsong782-svg/whale-2027
+https://github.com/2031047576-ship-it/whale-2027
 复制一份叫「一起跨年.html」，重名就另存。
 只改文件开头 id="gift" 那一行的两个值。
 把 to 改成「阿宁」，note 改成「春天一起去看海」。
@@ -90,7 +92,7 @@ https://github.com/qingsong782-svg/whale-2027
 
 如果豆包工作返回了文件，先把 HTML 保存到电脑，再用浏览器打开。如果下载受限，可以手动下载后把文件交给豆包工作，或者照下面三步直接改名。
 
-如果 GitHub 提示文件过大，可以等 Pages 在线页打开，或直接下载仓库里的 `index.html`（约 5 MB，所有字体、音效与两幕代码都在里面）。也可以让豆包工作直接下载 [原始 HTML 文件](https://raw.githubusercontent.com/qingsong782-svg/whale-2027/main/index.html)。
+如果 GitHub 提示文件过大，可以等 Pages 在线页打开，或直接下载仓库里的 `index.html`（约 5 MB，所有字体、音效与两幕代码都在里面）。也可以让豆包工作直接下载 [原始 HTML 文件](https://raw.githubusercontent.com/2031047576-ship-it/whale-2027/main/index.html)。
 
 ## 手动改名，发给朋友
 
