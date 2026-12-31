@@ -475,7 +475,7 @@ body.act2 #cyberFinale{display:flex;opacity:1;animation:cyUiIn .9s ease backward
    <button class="secondary" id="save" type="button"><svg aria-hidden="true"><use href="#i-save"/></svg>保存网页</button>
   </div>
   <button id="link" type="button" hidden>复制专属链接</button>
-  <p class="note">保存后，把 HTML 文件发给对方，用浏览器打开。自选音乐只在本机播放，不写入文件。</p>
+  <p class="note">保存后，把 HTML 文件发给对方，用浏览器打开。默认音乐 music.mp3 不会写入副本；把它和副本放在同一文件夹即可带上音乐，自选音乐只在本机播放。</p>
   <div id="err" role="status"></div>
  </form>
  <section id="helper" hidden>
@@ -7714,7 +7714,8 @@ const defaultData=holder.outerHTML;
 const CLIP1=30.048,ACT2_DURATION=35.0,clip=CLIP1+ACT2_DURATION;
 let canvas=arena,engine,aspect=0,cardHash='',lastFrame=0,view='loading',start=0,time=0,anim=0,raf=0,more=0,toastToken=0,hideToken=0,aspectToken=0;
 let act2=null,finaleExtra=0,finaleLast=0;
-let picked='',soundURL='',song=new Audio(),hadAudio=false,wasPlaying=false;
+const DEFAULT_MUSIC='./music.mp3',DEFAULT_MUSIC_NAME='兰亭序';
+let picked=DEFAULT_MUSIC_NAME,soundURL=DEFAULT_MUSIC,song=new Audio(),hadAudio=false,wasPlaying=false;
 let reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let beforeSeek=false,dragging=false,seeked=0;
 function info(message){
@@ -7999,19 +8000,29 @@ function save(){
  setTimeout(()=>URL.revokeObjectURL(fileURL),60000);
  $('err').textContent='已生成副本，请查看浏览器的下载列表。';
 }
+function armSong(url,label,isDefault){
+ if(song.src&&soundURL&&soundURL.startsWith('blob:')){try{URL.revokeObjectURL(soundURL)}catch(e){}}
+ soundURL=url;picked=label;hadAudio=false;
+ song.pause();song.preload='auto';song.volume=.84;song.src=url;
+ $('soundName').textContent=label;
+ $('music').title=(isDefault?'默认音乐 · ':'更换音乐 · ')+label+(isDefault?'（点此换成本地音乐）':'');
+ song.onerror=()=>{
+   if(isDefault)info('默认音乐没能加载；仍可点「选音乐」换一首。');else info('这首音乐无法读取，请换一个音频文件。');
+   if(!isDefault&&soundURL&&soundURL.startsWith('blob:')){try{URL.revokeObjectURL(soundURL)}catch(e){}}
+   soundURL='';hadAudio=false;$('soundName').textContent='选音乐';$('music').title='选音乐';
+ };
+ song.onended=()=>{hadAudio=false;start=performance.now()-Math.min(clip,song.duration||time)*1000};
+}
 function chooseSong(){
  let file=$('localFile').files[0];if(!file)return;
- if(soundURL){song.pause();URL.revokeObjectURL(soundURL)}
- hadAudio=false;soundURL=URL.createObjectURL(file);picked=file.name;
- $('soundName').textContent=file.name.replace(/\.[^.]+$/,'');$('music').title='更换音乐 · '+file.name;
- song.src=soundURL;song.volume=.84;
- song.onerror=()=>{info('这首音乐无法读取，请换一个音频文件。');if(soundURL)URL.revokeObjectURL(soundURL);soundURL='';$('soundName').textContent='选音乐';$('music').title='选音乐';hadAudio=false};
- song.onended=()=>{hadAudio=false;start=performance.now()-Math.min(clip,song.duration||time)*1000};
+ const blob=URL.createObjectURL(file);
+ armSong(blob,file.name.replace(/\.[^.]+$/,''),false);
  if(view==='play')begin(time);
  else info('已选音乐，播放时会从头开始');
  $('localFile').value='';
 }
 function connect(){
+ armSong(DEFAULT_MUSIC,DEFAULT_MUSIC_NAME,true);
  $('withDB').onclick=openGuide;$('copyText').onclick=copyGuide;
  $('returnEdit').onclick=returnGuide;$('applyText').onclick=readReply;
  $('promptText').oninput=()=>$('copyText').textContent='复制指令';
