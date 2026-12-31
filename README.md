@@ -8,7 +8,7 @@
 
 **而现在，演出还没有结束。** 当巨鲸的最后一束灯影缓缓暗下，银白世界会在黑场里融化，第二幕「赛博朋克 2027 新年粒子盛宴」从一枚绿色种子光里苏醒。
 
-[**在线打开**](https://2031047576-ship-it.github.io/whale-2027/) · [源文件](./index.html) · [所有版本](https://github.com/2031047576-ship-it/whale-2027/releases)
+[**在线打开**](https://2031047576-ship-it.github.io/whale-2027/) · [下载单文件 HTML](https://github.com/2031047576-ship-it/whale-2027/releases/latest/download/2027.html) · [源文件](./index.html) · [所有版本](https://github.com/2031047576-ship-it/whale-2027/releases)
 
 > 在线地址由 GitHub Pages 提供；如果刚发布需要等待约 1 分钟构建，或直接下载 `index.html` 用浏览器打开。
 >
