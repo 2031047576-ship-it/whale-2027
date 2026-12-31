@@ -9,7 +9,7 @@
 <meta name="description" content="一起跨年 · 鲸过零点 × 赛博 2027：银白爱心、金鱼、巨鲸灯城与名字烟花之后，无缝进入 35 秒赛博朋克粒子新年盛宴。可自定义名字与约定，单文件离线运行。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070d1b'/%3E%3Cpath d='M32 8l4.5 15.5L52 28l-15.5 4.5L32 48l-4.5-15.5L12 28l15.5-4.5z' fill='%23ffda98'/%3E%3Ccircle cx='48' cy='46' r='4' fill='%23a9f8ff'/%3E%3C/svg%3E">
 <!-- 鲸过零点。只要修改下一行 JSON 的 to 和 note，就能制作专属副本。 -->
-<script type="application/json" id="gift">{"to":"屏幕前的你","note":"明年也一起看吧"}</script>
+<script type="application/json" id="gift">{"to":"屏幕前的你","note":"愿你所愿皆成真"}</script>
 <script type="text/plain" id="source-license">MIT License
 
 Copyright (c) 2026 qingsong782-svg
@@ -467,7 +467,7 @@ body.act2 #cyberFinale{display:flex;opacity:1;animation:cyUiIn .9s ease backward
  <form id="giftForm">
   <h2 id="editTitle">把谁的名字写进烟花？</h2>
   <div class="field"><label for="to">烟花里的名字<output id="n1"></output></label><input id="to" autocomplete="off" enterkeyhint="next" required placeholder="屏幕前的你"></div>
-  <div class="field"><label for="note">最后一句祝福<output id="n2"></output></label><input id="note" autocomplete="off" enterkeyhint="done" required placeholder="明年也一起看吧"></div>
+  <div class="field"><label for="note">最后一句祝福<output id="n2"></output></label><input id="note" autocomplete="off" enterkeyhint="done" required placeholder="愿你所愿皆成真"></div>
   <button id="withDB" type="button"><svg aria-hidden="true"><use href="#i-star"/></svg>用豆包工作写一句<span aria-hidden="true"> ›</span></button>
   <label id="breakRow" hidden>分行<select id="division" aria-label="选择祝福的换行位置"></select></label>
   <div class="actions">
@@ -7704,7 +7704,7 @@ const count=s=>Array.from(clean(s)).length;
 const valid=o=>o&&typeof o.to==='string'&&typeof o.note==='string'&&count(o.to)>0&&count(o.to)<=6&&count(o.note)>0&&count(o.note)<=10;
 let gift;
 try{gift=JSON.parse(holder.textContent)}catch(e){}
-if(!valid(gift))gift={to:'屏幕前的你',note:'明年也一起看吧'};
+if(!valid(gift))gift={to:'屏幕前的你',note:'愿你所愿皆成真'};
 let address=new URLSearchParams(location.hash.slice(1));
 let linked={to:address.get('to'),note:address.get('note'),split:Number(address.get('split'))};
 if(valid(linked))gift=linked;
@@ -7918,7 +7918,7 @@ function inputSize(){
  if(val===gift.note&&choices.some(q=>q.split===gift.split))$('division').value=String(gift.split);
 }
 function composePrompt(to){
- const data=JSON.stringify({to,note:'明年也一起看吧'});
+ const data=JSON.stringify({to,note:'愿你所愿皆成真'});
  return '把烟花代码里的名字改成「{{NAME}}」。替我写一句跨年的约定，10 个字以内，像发给对方的微信。可以约好下一次见面，别用套话。请保留 to，只把 note 换成你写的那句话。只返回一行 JSON。\n'.replace('{{NAME}}',()=>to)+data
 }
 function switchPage(helper=false){
